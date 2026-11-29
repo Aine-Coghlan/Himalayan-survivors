@@ -1,12 +1,3 @@
-DRAFT CONCLUSION
-The current best model is the random forest one. It has significantly higher scores than the dummy, logistic regression
-and gradient boosting models. The confusion matrix shows that its very accurate when predicting if someone 
-survived, however, it still struggles with correctly identifying deaths due to the data imbalance. Despite attempts to 
-rectify that by having the class weight be balanced, its still learnt that guessing survival is the safest option. I 
-think to improve on this would be to lower the decision threshold to get the model to predict more climbers as having died
-during the expedition. 
-
-
 RESULTS TABLE
 -----------------------------------------------------------------------------------------------------
 |            |   DUMMY MODEL     | LOGISTIC REGRESSION | RANDOM FOREST      |    GRADIENT BOOSTING   |
@@ -26,5 +17,13 @@ The confusion matrix shows this as the model has close to 100% success rate for 
 guessed survival). But true positives (correctly guessed death) is 17%. If this was a model to be used in the
 real world this wouldn't be ideal as, in this scenario, it'd be better to guess someone died and be incorrect than 
 predict they survived and be incorrect. 
+
+RESPONSIBLE-ML DISCUSSION
+To protect climber's privacy when training the models, their first and last names were dropped. There's no identifying
+information in the audited data, but there is in the original dataset. The model could cause harm to particular groups if
+it unknownlingly created a bias around a certain demographic (someone's nationality for example). The potential for bias 
+should be taken into account if someone was actually going to use this in a real-life scenario. It shouldn't be used for 
+decision-making at all in the real world. Especially since it only correctly predicts deaths 17 percent of the time due to 
+the class imbalance.
 
 
